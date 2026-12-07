@@ -1,0 +1,33 @@
+{
+  "label": "tensorfold-dflash2-idle-spark1",
+  "model": "qwen4-35b-a3b",
+  "temperature": 0.6,
+  "suite": "perf",
+  "elapsed_s": 98.2,
+  "perf": {
+    "1x_code": {
+      "decode_tps": 58.48,
+      "ttft_ms": 194.9,
+      "tokens": 768,
+      "loop": false
+    },
+    "1x_reason": {
+      "decode_tps": 52.19,
+      "ttft_ms": 128.3,
+      "tokens": 768,
+      "loop": false
+    },
+    "1x_avg_tps": 55.33,
+    "4x_agg_tps": 53.4,
+    "4x_avg_ttft_ms": 245.0,
+    "8x_agg_tps": 115.7,
+    "8x_avg_ttft_ms": 310.0,
+    "prefill_16k": {
+      "prompt_tokens": 25326,
+      "ttft_s": 4.7565,
+      "prefill_tps": 5324.5,
+      "niah_pass": true
+    }
+  },
+  "tools": null
+}

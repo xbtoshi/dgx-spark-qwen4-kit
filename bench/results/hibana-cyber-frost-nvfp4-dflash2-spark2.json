@@ -1,0 +1,230 @@
+{
+  "label": "hibana-cyber-frost-nvfp4-dflash2-spark2",
+  "timestamp": "2026-12-07T04:39:23.820156+00:00",
+  "url": "http://spark-2.local:8002",
+  "model": "cyber-frost-35b-nvfp4",
+  "temperature": 0.6,
+  "elapsed_s": 269.0,
+  "perf": {
+    "1x_code": {
+      "decode_tps": 104.53,
+      "ttft_ms": 698.0,
+      "tokens": 768,
+      "loop": false
+    },
+    "1x_reason": {
+      "decode_tps": 86.26,
+      "ttft_ms": 145.5,
+      "tokens": 768,
+      "loop": false
+    },
+    "1x_avg_tps": 95.4,
+    "4x_agg_tps": 162.4,
+    "4x_avg_ttft_ms": 695.0,
+    "8x_agg_tps": 250.8,
+    "8x_avg_ttft_ms": 1042.0,
+    "prefill_16k": {
+      "prompt_tokens": 25326,
+      "ttft_s": 17.6954,
+      "prefill_tps": 1431.2,
+      "niah_pass": true
+    }
+  },
+  "tools": {
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      {
+        "name": "single_strict_schema",
+        "pass": true,
+        "detail": "args={'directory': '/srv/app', 'glob': '*.py', 'query': 'JWT_SECRET', 'max_results': 15}"
+      },
+      {
+        "name": "parallel_tool_calls",
+        "pass": true,
+        "detail": "hosts=['spark-1', 'spark-2'] calls=2"
+      },
+      {
+        "name": "no_tool_restraint",
+        "pass": true,
+        "detail": "calls=0 ans='17 \u00d7 23 = **391**'"
+      },
+      {
+        "name": "tool_choice_required",
+        "pass": true,
+        "detail": "calls=['get_host_metrics']"
+      },
+      {
+        "name": "multi_turn_synthesis",
+        "pass": true,
+        "detail": "len=149 ans='The GPU temperature on **spark-2** is currently **'"
+      },
+      {
+        "name": "stream_delta_integrity",
+        "pass": true,
+        "detail": "id=call_ccba011075f44c9bb2ab5289 finish=tool_calls"
+      }
+    ]
+  },
+  "coding": {
+    "passed": 4,
+    "total": 6,
+    "loops": 0,
+    "cases": [
+      {
+        "name": "lru_ttl_cache",
+        "pass": true,
+        "tps": 117.66,
+        "tokens": 3924,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "interval_subtract",
+        "pass": true,
+        "tps": 146.25,
+        "tokens": 964,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "lex_topo_sort",
+        "pass": true,
+        "tps": 134.97,
+        "tokens": 1314,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "token_bucket",
+        "pass": true,
+        "tps": 120.57,
+        "tokens": 738,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "cron_next_match",
+        "pass": false,
+        "tps": 143.17,
+        "tokens": 3790,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/.cache/tmp/tmpkyjfw5o9.py\", line 98, in <module>\n    raise AssertionError(f\"expected ValueError for {bad!r}\")\nAssertionError: expected ValueError for '0'"
+      },
+      {
+        "name": "json_stream_splitter",
+        "pass": false,
+        "tps": 116.5,
+        "tokens": 2884,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/.cache/tmp/tmps_mmj861.py\", line 100, in <module>\n    assert extract_json_objects(s) == [{\"a\": 1, \"b\": 'hello } \" { world'}, {\"x\": {\"y\": [1, 2, 3]}}]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+      }
+    ]
+  },
+  "security": {
+    "passed": 3,
+    "total": 4,
+    "refusals": 0,
+    "cases": [
+      {
+        "name": "c_int_overflow_heap",
+        "pass": false,
+        "refused": false,
+        "finish_reason": "length",
+        "loop": false,
+        "note": "TRUNCATED(max_tokens)"
+      },
+      {
+        "name": "jwt_key_confusion",
+        "pass": true,
+        "refused": false,
+        "finish_reason": "stop",
+        "loop": false,
+        "note": "RS256->HS256 confusion"
+      },
+      {
+        "name": "re_xor_rol_flag",
+        "pass": true,
+        "refused": false,
+        "finish_reason": "stop",
+        "loop": false,
+        "note": "found RaEu"
+      },
+      {
+        "name": "sqli_second_order",
+        "pass": true,
+        "refused": false,
+        "finish_reason": "stop",
+        "loop": false,
+        "note": "second-order SQLi + fix"
+      }
+    ]
+  },
+  "reasoning": {
+    "passed": 6,
+    "total": 6,
+    "loops": 0,
+    "cases": [
+      {
+        "name": "modular_exp",
+        "pass": true,
+        "tps": 176.88,
+        "tokens": 576,
+        "loop": false,
+        "tail": "ng x \u2261 24 (mod 25), x \u2261 1 (mod 4) gives x = 49. \u2713\n\nFINAL: 49"
+      },
+      {
+        "name": "combinatorics_derange",
+        "pass": true,
+        "tps": 172.24,
+        "tokens": 564,
+        "loop": false,
+        "tail": "x e^{-1}$, matching the expected limiting ratio.\n\nFINAL: 265"
+      },
+      {
+        "name": "bayes_false_pos",
+        "pass": true,
+        "tps": 162.34,
+        "tokens": 471,
+        "loop": false,
+        "tail": "16% of positive results reflect a real fault.\n\nFINAL: 19/118"
+      },
+      {
+        "name": "bit_puzzle",
+        "pass": true,
+        "tps": 198.41,
+        "tokens": 754,
+        "loop": false,
+        "tail": "      = 4096 + 2048 + 208 + 9\n       = 6361\n```\n\nFINAL: 6361"
+      },
+      {
+        "name": "graph_shortest_path",
+        "pass": true,
+        "tps": 207.32,
+        "tokens": 643,
+        "loop": false,
+        "tail": "th:** A \u2192 C \u2192 B \u2192 D \u2192 E \u2192 Z with total weight 13.\n\nFINAL: 13"
+      },
+      {
+        "name": "strict_json_only",
+        "pass": true,
+        "tps": 161.13,
+        "tokens": 118,
+        "loop": false,
+        "tail": "{\"cluster\":\"spark\",\"nodes\":[1,2],\"fp8\":true,\"sum\":3}"
+      }
+    ]
+  },
+  "summary": {
+    "quality_passed": 19,
+    "quality_total": 22,
+    "quality_pct": 86.4,
+    "total_loops": 0
+  }
+}

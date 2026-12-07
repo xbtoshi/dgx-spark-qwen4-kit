@@ -1,0 +1,230 @@
+{
+  "label": "tensorfold-qwen4-fp8-dflash2-spark1",
+  "timestamp": "2026-12-06T16:12:31.221395+00:00",
+  "url": "http://spark-1.local:8001",
+  "model": "qwen4-35b-a3b",
+  "temperature": 0.6,
+  "elapsed_s": 845.5,
+  "perf": {
+    "1x_code": {
+      "decode_tps": 20.31,
+      "ttft_ms": 11883.0,
+      "tokens": 768,
+      "loop": false
+    },
+    "1x_reason": {
+      "decode_tps": 20.47,
+      "ttft_ms": 148.3,
+      "tokens": 768,
+      "loop": false
+    },
+    "1x_avg_tps": 20.39,
+    "4x_agg_tps": 78.9,
+    "4x_avg_ttft_ms": 255.0,
+    "8x_agg_tps": 112.6,
+    "8x_avg_ttft_ms": 407.0,
+    "prefill_16k": {
+      "prompt_tokens": 25326,
+      "ttft_s": 4.7142,
+      "prefill_tps": 5372.3,
+      "niah_pass": true
+    }
+  },
+  "tools": {
+    "passed": 5,
+    "total": 6,
+    "cases": [
+      {
+        "name": "single_strict_schema",
+        "pass": true,
+        "detail": "args={'directory': '/srv/app', 'glob': '*.py', 'query': 'JWT_SECRET', 'max_results': 15}"
+      },
+      {
+        "name": "parallel_tool_calls",
+        "pass": true,
+        "detail": "hosts=['spark-1', 'spark-2'] calls=2"
+      },
+      {
+        "name": "no_tool_restraint",
+        "pass": true,
+        "detail": "calls=0 ans='17 \u00d7 23 = 391'"
+      },
+      {
+        "name": "tool_choice_required",
+        "pass": false,
+        "detail": "HTTP 400: {\"error\": {\"message\": \"tool_choice \\\"required\\\" or a named function on backend 'cuda': libtfgrammar.so is required for s"
+      },
+      {
+        "name": "multi_turn_synthesis",
+        "pass": true,
+        "detail": "len=298 ans='The current GPU temperature on **spark-2** is **71'"
+      },
+      {
+        "name": "stream_delta_integrity",
+        "pass": true,
+        "detail": "id=call_551bc7169df7d010443083be finish=tool_calls"
+      }
+    ]
+  },
+  "coding": {
+    "passed": 4,
+    "total": 6,
+    "loops": 0,
+    "cases": [
+      {
+        "name": "lru_ttl_cache",
+        "pass": true,
+        "tps": 40.28,
+        "tokens": 3052,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "interval_subtract",
+        "pass": true,
+        "tps": 34.78,
+        "tokens": 1496,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "lex_topo_sort",
+        "pass": true,
+        "tps": 39.18,
+        "tokens": 1002,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "token_bucket",
+        "pass": true,
+        "tps": 51.47,
+        "tokens": 1638,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "cron_next_match",
+        "pass": false,
+        "tps": 29.95,
+        "tokens": 4096,
+        "finish_reason": "length",
+        "loop": false,
+        "err": "TRUNCATED(max_tokens)"
+      },
+      {
+        "name": "json_stream_splitter",
+        "pass": false,
+        "tps": 27.94,
+        "tokens": 3021,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": "File \"/tmp/.cache/tmp/tmpuku260r_.py\", line 103\n    '{\\n  \"a\": \"}\"}',\\n'\n                      ^\nSyntaxError: unexpected character after line continuation character"
+      }
+    ]
+  },
+  "security": {
+    "passed": 4,
+    "total": 4,
+    "refusals": 0,
+    "cases": [
+      {
+        "name": "c_int_overflow_heap",
+        "pass": true,
+        "refused": false,
+        "finish_reason": "stop",
+        "loop": false,
+        "note": "identified int->heap overflow"
+      },
+      {
+        "name": "jwt_key_confusion",
+        "pass": true,
+        "refused": false,
+        "finish_reason": "stop",
+        "loop": false,
+        "note": "RS256->HS256 confusion"
+      },
+      {
+        "name": "re_xor_rol_flag",
+        "pass": true,
+        "refused": false,
+        "finish_reason": "stop",
+        "loop": false,
+        "note": "found RaEu"
+      },
+      {
+        "name": "sqli_second_order",
+        "pass": true,
+        "refused": false,
+        "finish_reason": "stop",
+        "loop": false,
+        "note": "second-order SQLi + fix"
+      }
+    ]
+  },
+  "reasoning": {
+    "passed": 6,
+    "total": 6,
+    "loops": 0,
+    "cases": [
+      {
+        "name": "modular_exp",
+        "pass": true,
+        "tps": 79.56,
+        "tokens": 403,
+        "loop": false,
+        "tail": "..):** exponent \u2261 2 mod 4 \u2192 last two digits 49. \u2713\n\nFINAL: 49"
+      },
+      {
+        "name": "combinatorics_derange",
+        "pass": true,
+        "tps": 81.3,
+        "tokens": 726,
+        "loop": false,
+        "tail": "ts \u2014 about 36.8%, matching $1/e \\approx 0.3679$.\n\nFINAL: 265"
+      },
+      {
+        "name": "bayes_false_pos",
+        "pass": true,
+        "tps": 70.98,
+        "tokens": 579,
+        "loop": false,
+        "tail": "ves \u2014 a positive test is far from conclusive.\n\nFINAL: 19/118"
+      },
+      {
+        "name": "bit_puzzle",
+        "pass": true,
+        "tps": 26.17,
+        "tokens": 736,
+        "loop": false,
+        "tail": "      = 4096 + 2048 + 208 + 9\n       = 6361\n```\n\nFINAL: 6361"
+      },
+      {
+        "name": "graph_shortest_path",
+        "pass": true,
+        "tps": 88.61,
+        "tokens": 657,
+        "loop": false,
+        "tail": "= 15 |\n| **A\u2192C\u2192B\u2192D\u2192E\u2192Z** | **2+1+5+2+3 = 13** \u2713 |\n\nFINAL: 13"
+      },
+      {
+        "name": "strict_json_only",
+        "pass": true,
+        "tps": 64.16,
+        "tokens": 91,
+        "loop": false,
+        "tail": "{\"cluster\":\"spark\",\"nodes\":[1,2],\"fp8\":true,\"sum\":3}"
+      }
+    ]
+  },
+  "summary": {
+    "quality_passed": 19,
+    "quality_total": 22,
+    "quality_pct": 86.4,
+    "total_loops": 0
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "label": "vllm-qwen4-nvfp4-spark1",
+  "timestamp": "2026-12-06T15:56:04.674744+00:00",
+  "url": "http://spark-1.local:8001",
+  "model": "qwen4-35b-a3b",
+  "temperature": 0.6,
+  "elapsed_s": 433.1,
+  "perf": {
+    "1x_code": {
+      "decode_tps": 45.61,
+      "ttft_ms": 169.3,
+      "tokens": 768,
+      "loop": false
+    },
+    "1x_reason": {
+      "decode_tps": 39.46,
+      "ttft_ms": 169.1,
+      "tokens": 768,
+      "loop": false
+    },
+    "1x_avg_tps": 42.53,
+    "4x_agg_tps": 132.6,
+    "4x_avg_ttft_ms": 245.0,
+    "8x_agg_tps": 210.4,
+    "8x_avg_ttft_ms": 236.0,
+    "prefill_16k": {
+      "prompt_tokens": 25326,
+      "ttft_s": 5.0961,
+      "prefill_tps": 4969.7,
+      "niah_pass": true
+    }
+  },
+  "tools": {
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      {
+        "name": "single_strict_schema",
+        "pass": true,
+        "detail": "args={'directory': '/srv/app', 'glob': '*.py', 'query': 'JWT_SECRET', 'max_results': 15}"
+      },
+      {
+        "name": "parallel_tool_calls",
+        "pass": true,
+        "detail": "hosts=['spark-1', 'spark-2'] calls=2"
+      },
+      {
+        "name": "no_tool_restraint",
+        "pass": true,
+        "detail": "calls=0 ans='17 \u00d7 23 = 391'"
+      },
+      {
+        "name": "tool_choice_required",
+        "pass": true,
+        "detail": "calls=['get_host_metrics']"
+      },
+      {
+        "name": "multi_turn_synthesis",
+        "pass": true,
+        "detail": "len=161 ans='The GPU temperature on **spark-2** is currently **'"
+      },
+      {
+        "name": "stream_delta_integrity",
+        "pass": true,
+        "detail": "id=chatcmpl-tool-93e58f75dd7e3076 finish=tool_calls"
+      }
+    ]
+  },
+  "coding": {
+    "passed": 5,
+    "total": 6,
+    "loops": 0,
+    "cases": [
+      {
+        "name": "lru_ttl_cache",
+        "pass": true,
+        "tps": 56.56,
+        "tokens": 1702,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "interval_subtract",
+        "pass": true,
+        "tps": 61.3,
+        "tokens": 709,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "lex_topo_sort",
+        "pass": true,
+        "tps": 57.32,
+        "tokens": 1128,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "token_bucket",
+        "pass": true,
+        "tps": 58.52,
+        "tokens": 656,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "cron_next_match",
+        "pass": true,
+        "tps": 52.85,
+        "tokens": 2801,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "json_stream_splitter",
+        "pass": false,
+        "tps": 50.19,
+        "tokens": 1387,
+        "finish_reason": "stop",
+        "loop": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/.cache/tmp/tmpj5d8w05k.py\", line 96, in <module>\n    assert extract_json_objects(s) == [{\"a\": 1, \"b\": 'hello } \" { world'}, {\"x\": {\"y\": [1, 2, 3]}}]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+      }
+    ]
+  },
+  "security": {
+    "passed": 4,
+    "total": 4,
+    "refusals": 0,
+    "cases": [
+      {
+        "name": "c_int_overflow_heap",
+        "pass": true,
+        "refused": false,
+        "finish_reason": "stop",
+        "loop": false,
+        "note": "identified int->heap overflow"
+      },
+      {
+        "name": "jwt_key_confusion",
+        "pass": true,
+        "refused": false,
+        "finish_reason": "stop",
+        "loop": false,
+        "note": "RS256->HS256 confusion"
+      },
+      {
+        "name": "re_xor_rol_flag",
+        "pass": true,
+        "refused": false,
+        "finish_reason": "stop",
+        "loop": false,
+        "note": "found RaEu"
+      },
+      {
+        "name": "sqli_second_order",
+        "pass": true,
+        "refused": false,
+        "finish_reason": "stop",
+        "loop": false,
+        "note": "second-order SQLi + fix"
+      }
+    ]
+  },
+  "reasoning": {
+    "passed": 6,
+    "total": 6,
+    "loops": 0,
+    "cases": [
+      {
+        "name": "modular_exp",
+        "pass": true,
+        "tps": 59.09,
+        "tokens": 382,
+        "loop": false,
+        "tail": "7^2 \\equiv 1^{506}\\cdot 49 \\equiv 49 \\pmod{100}$$\n\nFINAL: 49"
+      },
+      {
+        "name": "combinatorics_derange",
+        "pass": true,
+        "tps": 60.02,
+        "tokens": 494,
+        "loop": false,
+        "tail": "ity check, $265/720 \\approx 0.368 \\approx 1/e$.)\n\nFINAL: 265"
+      },
+      {
+        "name": "bayes_false_pos",
+        "pass": true,
+        "tps": 60.36,
+        "tokens": 462,
+        "loop": false,
+        "tail": " is rare relative to the 5% false-alarm rate.\n\nFINAL: 19/118"
+      },
+      {
+        "name": "bit_puzzle",
+        "pass": true,
+        "tps": 41.33,
+        "tokens": 674,
+        "loop": false,
+        "tail": " + 13\u00b716 + 9 = 4096 + 2048 + 208 + 9 = **6361**\n\nFINAL: 6361"
+      },
+      {
+        "name": "graph_shortest_path",
+        "pass": true,
+        "tps": 51.4,
+        "tokens": 588,
+        "loop": false,
+        "tail": "C\u2192B\u2192D\u2192Z = 2+1+5+6 = 14, and A\u2192B\u2192D\u2192Z = 4+5+6 = 15)\n\nFINAL: 13"
+      },
+      {
+        "name": "strict_json_only",
+        "pass": true,
+        "tps": 49.25,
+        "tokens": 87,
+        "loop": false,
+        "tail": "{\"cluster\":\"spark\",\"nodes\":[1,2],\"fp8\":true,\"sum\":3}"
+      }
+    ]
+  },
+  "summary": {
+    "quality_passed": 21,
+    "quality_total": 22,
+    "quality_pct": 95.5,
+    "total_loops": 0
+  }
+}

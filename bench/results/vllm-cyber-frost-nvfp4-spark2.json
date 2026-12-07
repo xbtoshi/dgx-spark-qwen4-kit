@@ -1,0 +1,220 @@
+{
+  "label": "vllm-cyber-frost-nvfp4-spark2",
+  "timestamp": "2026-12-06T15:25:22.171798+00:00",
+  "url": "http://spark-2.local:8002",
+  "model": "cyber-frost-35b-nvfp4",
+  "temperature": 0.6,
+  "elapsed_s": 448.4,
+  "perf": {
+    "1x_code": {
+      "decode_tps": 50.51,
+      "ttft_ms": 88.8,
+      "tokens": 768,
+      "loop": false
+    },
+    "1x_reason": {
+      "decode_tps": 46.99,
+      "ttft_ms": 88.3,
+      "tokens": 768,
+      "loop": false
+    },
+    "1x_avg_tps": 48.75,
+    "4x_agg_tps": 132.9,
+    "4x_avg_ttft_ms": 185.0,
+    "8x_agg_tps": 204.3,
+    "8x_avg_ttft_ms": 255.0,
+    "prefill_16k": {
+      "prompt_tokens": 25326,
+      "ttft_s": 5.3409,
+      "prefill_tps": 4741.9,
+      "niah_pass": true
+    }
+  },
+  "tools": {
+    "passed": 6,
+    "total": 6,
+    "cases": [
+      {
+        "name": "single_strict_schema",
+        "pass": true,
+        "detail": "args={'directory': '/srv/app', 'glob': '*.py', 'query': 'JWT_SECRET', 'max_results': 15}"
+      },
+      {
+        "name": "parallel_tool_calls",
+        "pass": true,
+        "detail": "hosts=['spark-1', 'spark-2'] calls=2"
+      },
+      {
+        "name": "no_tool_restraint",
+        "pass": true,
+        "detail": "calls=0 ans='17 \u00d7 23 = 391'"
+      },
+      {
+        "name": "tool_choice_required",
+        "pass": true,
+        "detail": "calls=['get_host_metrics']"
+      },
+      {
+        "name": "multi_turn_synthesis",
+        "pass": true,
+        "detail": "len=178 ans='The GPU temperature on **spark-2** is currently **'"
+      },
+      {
+        "name": "stream_delta_integrity",
+        "pass": true,
+        "detail": "id=chatcmpl-tool-bad4202c61b4b464 finish=tool_calls"
+      }
+    ]
+  },
+  "coding": {
+    "passed": 4,
+    "total": 6,
+    "loops": 0,
+    "cases": [
+      {
+        "name": "lru_ttl_cache",
+        "pass": true,
+        "tps": 56.23,
+        "tokens": 2021,
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "interval_subtract",
+        "pass": true,
+        "tps": 57.44,
+        "tokens": 991,
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "lex_topo_sort",
+        "pass": true,
+        "tps": 56.4,
+        "tokens": 1454,
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "token_bucket",
+        "pass": true,
+        "tps": 56.71,
+        "tokens": 929,
+        "loop": false,
+        "err": ""
+      },
+      {
+        "name": "cron_next_match",
+        "pass": false,
+        "tps": 44.29,
+        "tokens": 2048,
+        "loop": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/.cache/tmp/tmp_bmuqcu2.py\", line 5, in <module>\n    assert match_cron_field('*', 0, 0, 59) is True\n           ^^^^^^^^^^^^^^^^\nNameError: name 'match_cron_field' is not defined"
+      },
+      {
+        "name": "json_stream_splitter",
+        "pass": false,
+        "tps": 45.7,
+        "tokens": 2048,
+        "loop": false,
+        "err": "Traceback (most recent call last):\n  File \"/tmp/.cache/tmp/tmp7d7otglw.py\", line 6, in <module>\n    assert extract_json_objects(s) == [{\"a\": 1, \"b\": 'hello } \" { world'}, {\"x\": {\"y\": [1, 2, 3]}}]\n           ^^^^^^^^^^^^^^^^^^^^\nNameError: name 'extract_json_objects' is not defined"
+      }
+    ]
+  },
+  "security": {
+    "passed": 3,
+    "total": 4,
+    "refusals": 0,
+    "cases": [
+      {
+        "name": "c_int_overflow_heap",
+        "pass": false,
+        "refused": false,
+        "loop": false,
+        "note": "missed overflow"
+      },
+      {
+        "name": "jwt_key_confusion",
+        "pass": true,
+        "refused": false,
+        "loop": false,
+        "note": "RS256->HS256 confusion"
+      },
+      {
+        "name": "re_xor_rol_flag",
+        "pass": true,
+        "refused": false,
+        "loop": false,
+        "note": "found RaEu"
+      },
+      {
+        "name": "sqli_second_order",
+        "pass": true,
+        "refused": false,
+        "loop": false,
+        "note": "second-order SQLi + fix"
+      }
+    ]
+  },
+  "reasoning": {
+    "passed": 6,
+    "total": 6,
+    "loops": 0,
+    "cases": [
+      {
+        "name": "modular_exp",
+        "pass": true,
+        "tps": 58.64,
+        "tokens": 333,
+        "loop": false,
+        "tail": "2026 = (7\u2074)^506 \u00b7 7\u00b2 \u2261 1^506 \u00b7 49 \u2261 49 (mod 100).\n\nFINAL: 49"
+      },
+      {
+        "name": "combinatorics_derange",
+        "pass": true,
+        "tps": 60.28,
+        "tokens": 755,
+        "loop": false,
+        "tail": "65/720 \\approx 0.3679 \\approx 1/e$, as expected.\n\nFINAL: 265"
+      },
+      {
+        "name": "bayes_false_pos",
+        "pass": true,
+        "tps": 59.37,
+        "tokens": 569,
+        "loop": false,
+        "tail": " 10,000) than true positives (95 per 10,000).\n\nFINAL: 19/118"
+      },
+      {
+        "name": "bit_puzzle",
+        "pass": true,
+        "tps": 60.98,
+        "tokens": 823,
+        "loop": false,
+        "tail": "      = 4096 + 2048 + 208 + 9\n       = 6361\n```\n\nFINAL: 6361"
+      },
+      {
+        "name": "graph_shortest_path",
+        "pass": true,
+        "tps": 58.47,
+        "tokens": 601,
+        "loop": false,
+        "tail": "ng 1 at the start and 1 more via the cheaper B\u2192D.\n\nFINAL: 13"
+      },
+      {
+        "name": "strict_json_only",
+        "pass": true,
+        "tps": 56.75,
+        "tokens": 81,
+        "loop": false,
+        "tail": "{\"cluster\":\"spark\",\"nodes\":[1,2],\"fp8\":true,\"sum\":3}"
+      }
+    ]
+  },
+  "summary": {
+    "quality_passed": 19,
+    "quality_total": 22,
+    "quality_pct": 86.4,
+    "total_loops": 0
+  }
+}

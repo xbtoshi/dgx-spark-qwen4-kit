@@ -1,0 +1,33 @@
+{
+  "label": "tensorfold-mtp-graph-idle-spark1",
+  "model": "qwen4-35b-a3b",
+  "temperature": 0.6,
+  "suite": "perf",
+  "elapsed_s": 66.1,
+  "perf": {
+    "1x_code": {
+      "decode_tps": 64.28,
+      "ttft_ms": 46.5,
+      "tokens": 768,
+      "loop": false
+    },
+    "1x_reason": {
+      "decode_tps": 59.18,
+      "ttft_ms": 51.8,
+      "tokens": 768,
+      "loop": false
+    },
+    "1x_avg_tps": 61.73,
+    "4x_agg_tps": 114.7,
+    "4x_avg_ttft_ms": 104.0,
+    "8x_agg_tps": 178.8,
+    "8x_avg_ttft_ms": 172.0,
+    "prefill_16k": {
+      "prompt_tokens": 25326,
+      "ttft_s": 4.893,
+      "prefill_tps": 5176.0,
+      "niah_pass": true
+    }
+  },
+  "tools": null
+}

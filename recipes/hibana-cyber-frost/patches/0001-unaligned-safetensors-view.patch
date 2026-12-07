@@ -1,0 +1,14 @@
+--- a/hibana/weights/files.py
++++ b/hibana/weights/files.py
+@@ -79,7 +79,10 @@ def index(data: bytes | bytearray | memoryview) -> dict[str, tuple[torch.dtype,
+ def tensor(raw: torch.Tensor, entry: tuple[torch.dtype, tuple[int, ...], int, int]) -> torch.Tensor:
+     """One tensor of a file as a view of `raw`, the whole file as uint8 on any device."""
+     dtype, shape, start, end = entry
+-    return raw[start:end].view(dtype).reshape(shape)
++    sub = raw[start:end]
++    if sub.storage_offset() % dtype.itemsize != 0:
++        sub = sub.clone()
++    return sub.view(dtype).reshape(shape)
+ 
+ 
+ def as_tensor(data: bytearray) -> torch.Tensor:
